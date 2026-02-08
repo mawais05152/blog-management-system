@@ -40,13 +40,7 @@ class AuthApiController extends Controller
 
         $user = auth()->user();
         $token = $user->createToken('api-token')->plainTextToken;
-
-        return response()->json([
-            'status' => true,
-            'message' => 'Login successful',
-            'token' => $token,
-            'user' => $user
-        ]);
+        return response()->json(['status' => true, 'message' => 'Login successful','token' => $token,'user' => $user]);
     }
 
     public function logout(Request $request)

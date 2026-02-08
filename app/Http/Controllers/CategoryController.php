@@ -15,19 +15,12 @@ class CategoryController extends Controller
 
     public function create()
     {
-        if (auth()->check() && auth()->user()->role === 'admin') {
-            abort(403, 'Unauthorized');
-        }
         return view('categories.create');
     }
 
 
     public function store(Request $request)
     {
-         if (auth()->check() && auth()->user()->role === 'admin') {
-            abort(403, 'Unauthorized');
-        }
-
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -47,20 +40,12 @@ class CategoryController extends Controller
 
     public function edit($id)
     {
-        if (auth()->check() && auth()->user()->role === 'admin') {
-            abort(403, 'Unauthorized');
-        }
-
         $categories = Category::findOrFail($id);
         return view('categories.edit', compact('categories'));
     }
 
     public function update(Request $request,$id)
     {
-        if (auth()->check() && auth()->user()->role === 'admin') {
-            abort(403, 'Unauthorized');
-        }
-
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -75,10 +60,6 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-        if (auth()->check() && auth()->user()->role === 'admin') {
-            abort(403, 'Unauthorized');
-        }
-
         $category = Category::findOrFail($id);
 
         if ($category->posts()->count() > 0) {

@@ -13,9 +13,9 @@ Route::get('/', function () {
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-Route::middleware([App\Http\Middleware\AdminMiddleware::class])->group(function () {
-    Route::resource('categories', App\Http\Controllers\CategoryController::class);
-});
+    Route::middleware([App\Http\Middleware\AdminMiddleware::class])->group(function () {
+        Route::resource('categories', App\Http\Controllers\CategoryController::class);
+    });
 
     Route::resource('users', App\Http\Controllers\UserController::class);
     Route::resource('posts', App\Http\Controllers\PostController::class);
